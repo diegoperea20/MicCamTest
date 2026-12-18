@@ -13,6 +13,7 @@ export const SITE = {
 	fallbackUrl: 'https://miccamtest.example',
 	manifest: '/manifest.webmanifest',
 	twitterHandle: '',
+	GithubRepo: 'https://github.com/diegoperea20/MicCamTest',
 	author: {
 		name: 'Diego Ivan Perea Montealegre',
 		url: 'https://github.com/diegoperea20',
