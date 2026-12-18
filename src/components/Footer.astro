@@ -1,0 +1,109 @@
+---
+import { homePath, privacyPath, SITE, type Locale } from '../data/site';
+import { orderedTools, toolPath } from '../data/tools';
+import { UI } from '../i18n/ui';
+import { Icon, Logo } from './Icon';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = UI[locale];
+const year = new Date().getFullYear();
+const tools = orderedTools();
+---
+
+<footer class="mt-24 border-t border-line bg-surface/60">
+	<div class="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+		<div class="max-w-sm">
+			<a href={homePath(locale)} class="inline-flex items-center gap-2.5 rounded-xl text-ink" aria-label={ui.header.homeAria}>
+				<Logo class="h-9 w-9" />
+				<span class="text-lg font-bold tracking-tight">MicCam<span class="text-brand">Test</span></span>
+			</a>
+			<p class="mt-4 text-sm leading-relaxed text-muted">{ui.footer.tagline}</p>
+			<p class="mt-4 inline-flex items-start gap-2 rounded-2xl border border-brand-border bg-brand-soft px-3.5 py-2.5 text-xs font-medium leading-relaxed text-ink">
+				<Icon name="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+				<span>{ui.footer.privacyNote}</span>
+			</p>
+		</div>
+
+		<div>
+			<h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{ui.footer.toolsTitle}</h2>
+			<ul class="mt-4 space-y-2.5 text-sm">
+				{
+					tools.map((tool) => (
+						<li>
+							<a
+								href={toolPath(locale, tool.id)}
+								class="inline-flex items-center gap-2 rounded-md text-muted transition hover:text-brand"
+							>
+								<Icon name={tool.icon} class="h-4 w-4 shrink-0 opacity-70" />
+								{ui.nav.tools[tool.id]}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div>
+			<h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{ui.footer.resourcesTitle}</h2>
+			<ul class="mt-4 space-y-2.5 text-sm">
+				<li>
+					<a href={homePath(locale)} class="inline-flex items-center gap-2 rounded-md text-muted transition hover:text-brand">
+						<Icon name="sparkles" class="h-4 w-4 shrink-0 opacity-70" />
+						{ui.footer.home}
+					</a>
+				</li>
+				<li>
+					<a href={privacyPath(locale)} class="inline-flex items-center gap-2 rounded-md text-muted transition hover:text-brand">
+						<Icon name="shield-check" class="h-4 w-4 shrink-0 opacity-70" />
+						{ui.footer.privacy}
+					</a>
+				</li>
+				<li>
+					<a href="/sitemap-index.xml" class="inline-flex items-center gap-2 rounded-md text-muted transition hover:text-brand">
+						<Icon name="wave" class="h-4 w-4 shrink-0 opacity-70" />
+						{ui.footer.sitemap}
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="border-t border-line/70">
+		<div class="container-page flex flex-col gap-3 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+			<div class="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
+				<p>© {year} MicCamTest. {ui.footer.rights}</p>
+				<p>
+					{ui.footer.createdBy}{' '}
+					<a
+						href={SITE.author.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="font-semibold text-ink underline decoration-line underline-offset-4 transition hover:text-brand hover:decoration-brand"
+					>
+						{SITE.author.name}
+					</a>
+				</p>
+			</div>
+			<div class="flex items-center gap-3">
+				<p class="inline-flex items-center gap-1.5 font-medium">
+					<span class="h-1.5 w-1.5 rounded-full bg-good"></span>
+					{ui.footer.localBadge}
+				</p>
+				<a
+					href={SITE.author.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={ui.footer.githubAria}
+					title={ui.footer.githubAria}
+					class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-brand-border hover:bg-brand-soft hover:text-brand"
+				>
+					<Icon name="github" class="h-4 w-4" />
+				</a>
+			</div>
+		</div>
+	</div>
+</footer>

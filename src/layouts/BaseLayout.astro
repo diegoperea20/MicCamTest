@@ -1,0 +1,64 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SeoHead from '../components/SeoHead.astro';
+import { LOCALE_META, type Locale, type OgKey } from '../data/site';
+import { UI } from '../i18n/ui';
+import '../styles/global.css';
+
+interface Props {
+	locale: Locale;
+	title: string;
+	description: string;
+	path: string;
+	ogKey: OgKey;
+	ogAlt: string;
+	alternatePath?: string;
+	alternates?: Record<Locale, string>;
+	noindex?: boolean;
+	jsonLd?: unknown[];
+}
+
+const {
+	locale,
+	title,
+	description,
+	path,
+	ogKey,
+	ogAlt,
+	alternatePath,
+	alternates,
+	noindex = false,
+	jsonLd = [],
+} = Astro.props;
+
+const languageSwitchHref = alternatePath ?? alternates?.[locale === 'es' ? 'en' : 'es'] ?? (locale === 'es' ? '/en/' : '/');
+---
+
+<!doctype html>
+<html lang={LOCALE_META[locale].htmlLang} dir="ltr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<SeoHead
+			locale={locale}
+			title={title}
+			description={description}
+			path={path}
+			ogKey={ogKey}
+			ogAlt={ogAlt}
+			alternates={alternates}
+			noindex={noindex}
+			jsonLd={jsonLd}
+		/>
+		<slot name="head" />
+	</head>
+	<body class="min-h-screen bg-canvas font-sans text-ink antialiased">
+		<a href="#contenido" class="skip-link">{UI[locale].skipToContent}</a>
+		<Header locale={locale} alternateHref={languageSwitchHref} />
+		<main id="contenido" tabindex="-1">
+			<slot />
+		</main>
+		<Footer locale={locale} />
+	</body>
+</html>

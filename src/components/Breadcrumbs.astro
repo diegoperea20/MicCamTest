@@ -1,0 +1,39 @@
+---
+import { Icon } from './Icon';
+
+interface Crumb {
+	name: string;
+	href?: string;
+}
+
+interface Props {
+	items: Crumb[];
+	ariaLabel: string;
+}
+
+const { items, ariaLabel } = Astro.props;
+---
+
+<nav aria-label={ariaLabel} class="text-sm">
+	<ol class="flex flex-wrap items-center gap-1.5 text-muted">
+		{
+			items.map((item, index) => {
+				const isLast = index === items.length - 1;
+				return (
+					<li class="inline-flex items-center gap-1.5">
+						{index > 0 && <Icon name="chevron-down" class="h-3.5 w-3.5 -rotate-90 opacity-50" />}
+						{item.href && !isLast ? (
+							<a href={item.href} class="rounded-md transition hover:text-brand">
+								{item.name}
+							</a>
+						) : (
+							<span aria-current={isLast ? 'page' : undefined} class="font-medium text-ink">
+								{item.name}
+							</span>
+						)}
+					</li>
+				);
+			})
+		}
+	</ol>
+</nav>

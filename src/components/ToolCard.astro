@@ -1,0 +1,45 @@
+---
+import { getToolContent } from '../content';
+import type { Locale, ToolId } from '../data/site';
+import { TOOL_DEFINITIONS, toolPath } from '../data/tools';
+import { Icon } from './Icon';
+
+interface Props {
+	locale: Locale;
+	toolId: ToolId;
+}
+
+const { locale, toolId } = Astro.props;
+const definition = TOOL_DEFINITIONS[toolId];
+const content = getToolContent(locale, toolId);
+const href = toolPath(locale, toolId);
+---
+
+<article class="group relative flex h-full flex-col rounded-3xl border border-line bg-surface p-6 shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:border-brand-border hover:shadow-[var(--shadow-float)]">
+	<div class="flex items-start justify-between gap-4">
+		<span class:list={['inline-flex h-12 w-12 items-center justify-center rounded-2xl', definition.accent.iconBox]}>
+			<Icon name={definition.icon} class="h-6 w-6" />
+		</span>
+		<span class="font-mono text-xs font-semibold tracking-widest text-muted/70">{definition.order}</span>
+	</div>
+
+	<h3 class="mt-5 text-lg font-bold tracking-tight text-ink">
+		<a href={href} class="rounded-sm outline-none after:absolute after:inset-0 after:rounded-3xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-brand">
+			{content.card.name}
+		</a>
+	</h3>
+	<p class="mt-2 text-sm leading-relaxed text-muted">{content.card.summary}</p>
+
+	<ul class="mt-4 flex flex-wrap gap-1.5" aria-label={content.card.tags.join(', ')}>
+		{
+			content.card.tags.map((tag) => (
+				<li class:list={['rounded-full px-2.5 py-1 text-[0.7rem] font-semibold', definition.accent.chip]}>{tag}</li>
+			))
+		}
+	</ul>
+
+	<span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+		{content.card.ctaLabel}
+		<Icon name="arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+	</span>
+</article>

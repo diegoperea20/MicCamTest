@@ -1,0 +1,93 @@
+---
+import {
+	absoluteUrl,
+	LOCALE_META,
+	normalizeSite,
+	ogImagePath,
+	SITE,
+	type Locale,
+	type OgKey,
+} from '../data/site';
+
+interface Props {
+	locale: Locale;
+	title: string;
+	description: string;
+	path: string;
+	ogKey: OgKey;
+	ogAlt: string;
+	alternates?: Record<Locale, string>;
+	noindex?: boolean;
+	jsonLd?: unknown[];
+}
+
+const {
+	locale,
+	title,
+	description,
+	path,
+	ogKey,
+	ogAlt,
+	alternates,
+	noindex = false,
+	jsonLd = [],
+} = Astro.props;
+
+const site = normalizeSite(Astro.site);
+const canonical = absoluteUrl(site, path);
+const ogImage = absoluteUrl(site, ogImagePath(locale, ogKey));
+const meta = LOCALE_META[locale];
+
+function serializeJsonLd(value: unknown): string {
+	return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+
+{
+	alternates && (
+		<>
+			<link rel="alternate" hreflang={LOCALE_META.es.hreflang} href={absoluteUrl(site, alternates.es)} />
+			<link rel="alternate" hreflang={LOCALE_META.en.hreflang} href={absoluteUrl(site, alternates.en)} />
+			<link rel="alternate" hreflang="x-default" href={absoluteUrl(site, alternates.es)} />
+		</>
+	)
+}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={meta.ogLocale} />
+<meta property="og:locale:alternate" content={meta.alternateOgLocale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={ogAlt} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href={SITE.manifest} />
+<meta name="theme-color" content="#f4f6f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#07100e" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+<meta name="application-name" content={SITE.name} />
+<meta name="apple-mobile-web-app-title" content={SITE.name} />
+<meta name="format-detection" content="telephone=no" />
+
+{
+	jsonLd.map((schema) => (
+		<script type="application/ld+json" set:html={serializeJsonLd(schema)} />
+	))
+}

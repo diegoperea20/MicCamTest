@@ -1,0 +1,67 @@
+---
+import { Icon } from '../components/Icon';
+import { UI } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const es = UI.es.notFound;
+const en = UI.en.notFound;
+const ogAlt = `${es.seoTitle} · ${en.seoTitle}`;
+---
+
+<BaseLayout
+	locale="es"
+	title={es.seoTitle}
+	description={es.seoDescription}
+	path="/404/"
+	ogKey="home"
+	ogAlt={ogAlt}
+	noindex
+	alternatePath="/en/"
+>
+	<section class="relative overflow-hidden">
+		<div class="lab-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+		<div class="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-brand/10 blur-3xl" aria-hidden="true"></div>
+
+		<div class="container-page relative py-16 sm:py-24">
+			<div class="mx-auto max-w-2xl text-center">
+				<p class="font-mono text-7xl font-extrabold tracking-tighter text-brand/25 sm:text-8xl" aria-hidden="true">404</p>
+
+				<div lang="es">
+					<p class="eyebrow mt-2">{es.eyebrow}</p>
+					<h1 class="mt-3 text-balance text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{es.title}</h1>
+					<p class="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed text-muted">{es.lead}</p>
+					<div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+						<a href="/" class="btn btn-primary">
+							<Icon name="arrow-right" class="h-4 w-4 rotate-180" />
+							{es.primary}
+						</a>
+						<a href="/probar-microfono/" class="btn btn-secondary">
+							<Icon name="mic" class="h-4 w-4" />
+							{es.secondary}
+						</a>
+					</div>
+				</div>
+
+				<div class="mx-auto mt-12 max-w-xl rounded-3xl border border-line bg-surface/90 p-6 shadow-[var(--shadow-card)]" lang="en">
+					<p class="eyebrow">{en.eyebrow} · English</p>
+					<h2 class="mt-2 text-xl font-bold tracking-tight text-ink">{en.title}</h2>
+					<p class="mt-2 text-sm leading-relaxed text-muted">{en.lead}</p>
+					<div class="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
+						<a href="/en/" class="btn btn-primary btn-sm">{en.primary}</a>
+						<a href="/en/mic-test/" class="btn btn-secondary btn-sm">{en.secondary}</a>
+					</div>
+				</div>
+
+				<nav class="mt-10" aria-label="Herramientas / Tools">
+					<ul class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
+						<li><a href="/probar-microfono/" class="chip transition hover:border-brand-border hover:text-brand">Probar micrófono</a></li>
+						<li><a href="/probar-auriculares/" class="chip transition hover:border-brand-border hover:text-brand">Probar auriculares</a></li>
+						<li><a href="/probar-camara/" class="chip transition hover:border-brand-border hover:text-brand">Probar cámara</a></li>
+						<li><a href="/grabar-voz/" class="chip transition hover:border-brand-border hover:text-brand">Grabar voz</a></li>
+						<li><a href="/grabar-video/" class="chip transition hover:border-brand-border hover:text-brand">Grabar video</a></li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

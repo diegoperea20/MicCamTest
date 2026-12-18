@@ -1,0 +1,103 @@
+---
+import { homePath, privacyPath, type Locale } from '../data/site';
+import { orderedTools, toolPath } from '../data/tools';
+import { UI } from '../i18n/ui';
+import { Icon, Logo } from './Icon';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+	locale: Locale;
+	alternateHref: string;
+}
+
+const { locale, alternateHref } = Astro.props;
+const ui = UI[locale];
+const pathname = Astro.url.pathname;
+const home = homePath(locale);
+const privacy = privacyPath(locale);
+const tools = orderedTools();
+
+function isCurrent(href: string): boolean {
+	if (href === '/') return pathname === '/';
+	return pathname === href || pathname === href.replace(/\/$/, '');
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-line/80 bg-[var(--header-bg)] backdrop-blur-xl">
+	<div class="container-page flex h-16 items-center justify-between gap-4">
+		<a
+			href={home}
+			class="group inline-flex items-center gap-2.5 rounded-xl text-ink transition hover:opacity-90"
+			aria-label={ui.header.homeAria}
+		>
+			<Logo class="h-9 w-9 transition-transform duration-300 group-hover:-rotate-3" />
+			<span class="text-[1.05rem] font-bold tracking-tight">MicCam<span class="text-brand">Test</span></span>
+		</a>
+
+		<nav class="hidden items-center gap-0.5 lg:flex" aria-label={ui.nav.navAria}>
+			{
+				tools.map((tool) => (
+					<a
+						href={toolPath(locale, tool.id)}
+						aria-current={isCurrent(toolPath(locale, tool.id)) ? 'page' : undefined}
+						class:list={[
+							'rounded-full px-3 py-2 text-sm font-medium transition',
+							isCurrent(toolPath(locale, tool.id))
+								? 'bg-brand-soft text-brand'
+								: 'text-muted hover:bg-surface-2 hover:text-ink',
+						]}
+					>
+						{ui.nav.tools[tool.id]}
+					</a>
+				))
+			}
+			<a
+				href={privacy}
+				aria-current={isCurrent(privacy) ? 'page' : undefined}
+				class:list={[
+					'rounded-full px-3 py-2 text-sm font-medium transition',
+					isCurrent(privacy) ? 'bg-brand-soft text-brand' : 'text-muted hover:bg-surface-2 hover:text-ink',
+				]}
+			>
+				{ui.nav.privacy}
+			</a>
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<LanguageSwitcher locale={locale} href={alternateHref} />
+		</div>
+	</div>
+
+	<nav class="border-t border-line/60 lg:hidden" aria-label={ui.nav.mobileAria}>
+		<div class="container-page flex items-center gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+			{
+				tools.map((tool) => (
+					<a
+						href={toolPath(locale, tool.id)}
+						aria-current={isCurrent(toolPath(locale, tool.id)) ? 'page' : undefined}
+						class:list={[
+							'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition',
+							isCurrent(toolPath(locale, tool.id))
+								? 'bg-brand text-on-brand'
+								: 'bg-surface text-muted ring-1 ring-line hover:text-ink',
+						]}
+					>
+						<Icon name={tool.icon} class="h-3.5 w-3.5" />
+						{ui.nav.tools[tool.id]}
+					</a>
+				))
+			}
+			<a
+				href={privacy}
+				aria-current={isCurrent(privacy) ? 'page' : undefined}
+				class:list={[
+					'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition',
+					isCurrent(privacy) ? 'bg-brand text-on-brand' : 'bg-surface text-muted ring-1 ring-line hover:text-ink',
+				]}
+			>
+				<Icon name="shield" class="h-3.5 w-3.5" />
+				{ui.nav.privacy}
+			</a>
+		</div>
+	</nav>
+</header>
